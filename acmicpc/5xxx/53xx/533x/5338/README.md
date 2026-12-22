@@ -1,4 +1,14 @@
-# 5338
+# Problem 5338 - 마이크로소프트 로고
+[Problem Link](https://www.acmicpc.net/problem/5338)
 
-Problem from [acmicpc](https://www.acmicpc.net/problem/5338)
+| 시간 제한 | 메모리 제한 |
+| --- | --- |
+| 1 초 | 128 MB |
 
+## 문제
+
+마이크로소프트 로고를 예제 출력처럼 출력하는 프로그램을 작성하시오.
+
+## 출력
+
+마이크로소프트 로고를 예제 출력처럼 출력한다.

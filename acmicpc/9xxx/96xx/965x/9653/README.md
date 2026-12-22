@@ -1,4 +1,14 @@
-# 9653
+# Problem 9653 - 스타워즈 로고
+[Problem Link](https://www.acmicpc.net/problem/9653)
 
-Problem from [acmicpc](https://www.acmicpc.net/problem/9653)
+| 시간 제한 | 메모리 제한 |
+| --- | --- |
+| 1 초 | 128 MB |
 
+## 문제
+
+스타워즈 로고를 예제 출력과 같이 출력하는 프로그램을 작성하시오.
+
+## 출력
+
+스타워즈 로고를 출력한다.

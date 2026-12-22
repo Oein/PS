@@ -1,4 +1,18 @@
-# 27903
+# Problem 27903 - 인생
+[Problem Link](https://www.acmicpc.net/problem/27903)
 
-Problem from [acmicpc](https://www.acmicpc.net/problem/27903)
+| 시간 제한 | 메모리 제한 |
+| --- | --- |
+| 1 초 | 1024 MB |
 
+## 문제
+
+은 원래 불공평하다. 자신의 아이디에 포함된 문자를 사용하지 않고 자신의 아이디를 출력하여라.
+
+## 입력
+
+입력은 없다.
+
+## 힌트
+
+자신의 아이디를 출력한다.

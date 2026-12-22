@@ -1,4 +1,16 @@
-# 9654
+# Problem 9654 - 나부 함대 데이터
+[Problem Link](https://www.acmicpc.net/problem/9654)
 
-Problem from [acmicpc](https://www.acmicpc.net/problem/9654)
+| 시간 제한 | 메모리 제한 |
+| --- | --- |
+| 1 초 | 128 MB |
 
+## 문제
+
+나부 행성의 함대 정보를 출력하는 프로그램을 작성하시오.
+
+## 출력
+
+나부 행성의 함대의 정보를 아래와 예제 출력과 같은 표로 출력한다.
+
+처음 두 열의 너비는 문자 15개, 세 번째 열은 11개, 마지막 열의 너비는 10개이다.

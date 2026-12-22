@@ -1,4 +1,35 @@
-# 26711
+# Problem 26711 - A+B
+[Problem Link](https://www.acmicpc.net/problem/26711)
 
-Problem from [acmicpc](https://www.acmicpc.net/problem/26711)
+| 시간 제한 | 메모리 제한 |
+| --- | --- |
+| 1 초 | 1024 MB |
 
+## 문제
+
+Mamy dla was zadanie stare jak świat, ale w nieco odświeżonej wersji. Polega ono na dodaniu do siebie dwóch liczb, które tym razem mogą być dość duże. Gdyby tylko na Potyczkach Algorytmicznych było jakieś narzędzie, które pomaga radzić sobie z dużymi liczbami...
+
+## 입력
+
+W pierwszym wierszu wierszu standardowego wejścia znajduje się jedna dodatnia liczba całkowita a, która składa się z nie więcej niż 5 000 cyfr.
+
+W drugim wierszu wierszu standardowego wejścia znajduje się jedna dodatnia liczba całkowita b, która składa się z nie więcej niż 5 000 cyfr.
+
+Liczby a i b są podane bez zer wiodących.
+
+## 출력
+
+W jedynym wierszu wyjścia powinien znaleźć się wynik dodawania a + b.
+
+## 예제 입력 1
+
+```
+1997
+25
+```
+
+## 예제 출력 1
+
+```
+2022
+```
