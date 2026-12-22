@@ -129,12 +129,22 @@ async function getProblemId(): Promise<string> {
   });
 }
 
+const probDataCache = new Map<string, Promise<ProbData | null>>();
 async function getProbData(
   pid: string,
   service: Service
 ): Promise<ProbData | null> {
-  if (service == "acmicpc") return getBoj(pid);
-  return null;
+  if (service != "acmicpc") return null;
+  const key = service + ":" + pid;
+  if (!probDataCache.has(key))
+    probDataCache.set(
+      key,
+      getBoj(pid).catch((e) => {
+        chl.log("Failed to fetch problem data: " + e);
+        return null;
+      })
+    );
+  return probDataCache.get(key)!;
 }
 
 async function saveCPH(
@@ -212,7 +222,7 @@ async function setupCodeFile(solutionPath: string, lang: Language) {
   }
 }
 
-async function setupMarkdownFile(problem: {
+export async function setupMarkdownFile(problem: {
   pid: string;
   service: Service;
   lang: Language;
@@ -225,14 +235,40 @@ async function setupMarkdownFile(problem: {
     return;
   }
 
-  const data = ["# Problem " + problem.pid];
-  if (problem.service == "acmicpc")
+  const data: string[] = [];
+  if (problem.service == "acmicpc") {
+    const prob = await getProbData(problem.pid, problem.service);
+    data.push(
+      "# Problem " + problem.pid + (prob?.title ? " - " + prob.title : "")
+    );
     data.push(
       "[Problem Link](https://www.acmicpc.net/problem/" + problem.pid + ")"
     );
-  else data.push("Problem from " + problem.service);
+    if (prob) {
+      if (prob.timeLimitText || prob.memoryLimitText) {
+        data.push("", "| 시간 제한 | 메모리 제한 |", "| --- | --- |");
+        data.push(
+          "| " + (prob.timeLimitText || "-") + " | " + (prob.memoryLimitText || "-") + " |"
+        );
+      }
+      const section = (title: string, body?: string) => {
+        if (body) data.push("", "## " + title, "", body);
+      };
+      section("문제", prob.description);
+      section("입력", prob.input);
+      section("출력", prob.output);
+      section("제한", prob.limit);
+      prob.samples.forEach((s, i) => {
+        data.push("", "## 예제 입력 " + (i + 1), "", "```", s.input.trimEnd(), "```");
+        data.push("", "## 예제 출력 " + (i + 1), "", "```", s.output.trimEnd(), "```");
+      });
+      section("힌트", prob.hint);
+    }
+  } else {
+    data.push("# Problem " + problem.pid, "Problem from " + problem.service);
+  }
 
-  fs.writeFileSync(mdPath, data.join("\n"));
+  fs.writeFileSync(mdPath, data.join("\n") + "\n");
 }
 
 async function main() {
